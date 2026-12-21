@@ -24,8 +24,8 @@ interface Attrs {
  *
  */
 interface TagLocked {
-  icon: icon;
-  text: string;
+  icon: Mithril.Children;
+  text: Mithril.Children;
   isVisible: boolean;
 }
 
@@ -36,7 +36,7 @@ export default class Category extends Component<Attrs> {
   compactMobileMode!: boolean;
   tagLocked!: TagLocked;
 
-  oninit(vnode) {
+  oninit(vnode: Mithril.Vnode<Attrs, this>) {
     super.oninit(vnode);
 
     this.tag = this.attrs.model;
@@ -302,7 +302,7 @@ export default class Category extends Component<Attrs> {
     return items;
   }
 
-  oncreate(vnode) {
+  oncreate(vnode: Mithril.VnodeDOM<Attrs, this>) {
     super.oncreate(vnode);
 
     this.$('.TagCategory-content,.TagCategory-toggleArrow').on('mouseenter', function (e) {

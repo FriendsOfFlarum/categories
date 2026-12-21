@@ -21,7 +21,7 @@ export default class LastDiscussionWidget extends Component<Attrs> {
    */
   cardVisible!: boolean;
 
-  oninit(vnode) {
+  oninit(vnode: Mithril.Vnode<Attrs, this>) {
     super.oninit(vnode);
 
     this.cardVisible = false;
@@ -89,7 +89,7 @@ export default class LastDiscussionWidget extends Component<Attrs> {
     return items;
   }
 
-  oncreate(vnode) {
+  oncreate(vnode: Mithril.VnodeDOM<Attrs, this>) {
     super.oncreate(vnode);
 
     let timeout: number;
@@ -105,7 +105,7 @@ export default class LastDiscussionWidget extends Component<Attrs> {
       });
   }
 
-  onremove(vnode): void {
+  onremove(vnode: Mithril.VnodeDOM<Attrs, this>): void {
     super.onremove(vnode);
 
     this.$().off('mouseover mouseout');

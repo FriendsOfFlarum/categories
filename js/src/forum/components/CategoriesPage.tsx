@@ -10,12 +10,15 @@ import tagLabel from 'ext:flarum/tags/common/helpers/tagLabel';
 import Category from './Category';
 import PageStructure from 'flarum/forum/components/PageStructure';
 import WelcomeHero from 'flarum/forum/components/WelcomeHero';
+import type Tag from 'ext:flarum/tags/common/models/Tag';
+import type { IPageAttrs } from 'flarum/common/components/Page';
+import type Mithril from 'mithril';
 
 export default class CategoriesPage extends Page {
   tags!: any[];
   loading!: boolean;
 
-  oninit(vnode) {
+  oninit(vnode: Mithril.Vnode<IPageAttrs, this>) {
     super.oninit(vnode);
 
     app.history.push('categories', extractText(app.translator.trans('fof-categories.forum.header.back_to_categories_tooltip')));
@@ -32,7 +35,7 @@ export default class CategoriesPage extends Page {
     this.loading = true;
 
     app.tagList.load(['parent', 'children', 'lastPostedDiscussion', 'lastPostedDiscussion.lastPostedUser']).then(() => {
-      this.tags = sortTags(app.store.all('tags').filter((tag) => !tag.isChild()));
+      this.tags = sortTags(app.store.all<Tag>('tags').filter((tag) => !tag.isChild()));
 
       this.loading = false;
 
@@ -89,7 +92,7 @@ export default class CategoriesPage extends Page {
     return items;
   }
 
-  oncreate(vnode) {
+  oncreate(vnode: Mithril.VnodeDOM<IPageAttrs, this>) {
     super.oncreate(vnode);
 
     app.setTitle(extractText(app.translator.trans('fof-categories.forum.all_categories.meta_title_text')));
