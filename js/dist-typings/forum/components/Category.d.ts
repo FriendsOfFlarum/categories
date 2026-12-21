@@ -6,8 +6,8 @@ interface Attrs {
     parent: any;
 }
 interface TagLocked {
-    icon: icon;
-    text: string;
+    icon: Mithril.Children;
+    text: Mithril.Children;
     isVisible: boolean;
 }
 export default class Category extends Component<Attrs> {
@@ -16,7 +16,7 @@ export default class Category extends Component<Attrs> {
     collapsed: boolean;
     compactMobileMode: boolean;
     tagLocked: TagLocked;
-    oninit(vnode: any): void;
+    oninit(vnode: Mithril.Vnode<Attrs, this>): void;
     view(): JSX.Element | null;
     categoryItems(): ItemList<unknown>;
     contentItems(): ItemList<unknown>;
@@ -27,7 +27,7 @@ export default class Category extends Component<Attrs> {
     mainItems(): ItemList<unknown>;
     statItems(): ItemList<unknown>;
     lastDiscussionItems(): ItemList<unknown>;
-    oncreate(vnode: any): void;
+    oncreate(vnode: Mithril.VnodeDOM<Attrs, this>): void;
     onremove(vnode: Mithril.VnodeDOM<Attrs, this>): void;
     toggleArrow(e: MouseEvent): void;
 }
